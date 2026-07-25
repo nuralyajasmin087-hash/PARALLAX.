@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARALLAX — The Quiet Side of Culture</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration for Custom Editorial Palette -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"DM Serif Display"', 'serif'],
+                    },
+                    colors: {
+                        editorial: {
+                            cream: '#F4F1EA',
+                            ink: '#121212',
+                            accent: '#FF4500', // Vibrant motion coral-red
+                            muted: '#5A5650',
+                            darkBg: '#0A0A0A',
+                            darkCard: '#121212',
+                            darkMuted: '#8E8A82'
+                        }
+                    }
+                }
+            }
+        }
+        // =============================================================
+// JAVASCRIPT PERGERAKAN PARALLAX LATAR BELAKANG INTERAKTIF
+// =============================================================
+
+let bgMouseX = 0, bgMouseY = 0;
+let targetBgX = 0, targetBgY = 0;
+
+// 1. Mengesan pergerakan kursor tetikus di skrin
+document.addEventListener('mousemove', (e) => {
+    targetBgX = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2);
+    targetBgY = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
+});
+
+// 2. Lingkaran animasi pergerakan lembut (Smooth Parallax Loop)
+function updateBackgroundParallax() {
+    bgMouseX += (targetBgX - bgMouseX) * 0.05;
+    bgMouseY += (targetBgY - bgMouseY) * 0.05;
+
+    const bgGrid = document.getElementById('bg-grid-layer');
+    const glowOrb1 = document.getElementById('glow-orb-1');
+    const glowOrb2 = document.getElementById('glow-orb-2');
+    const glowOrb3 = document.getElementById('glow-orb-3');
+    const crosshairs = document.querySelectorAll('.crosshair-elem');
+
+    if (bgGrid) bgGrid.style.transform = `translate(${bgMouseX * 18}px, ${bgMouseY * 18}px)`;
+    if (glowOrb1) glowOrb1.style.transform = `translate(${bgMouseX * 50}px, ${bgMouseY * 50}px)`;
+    if (glowOrb2) glowOrb2.style.transform = `translate(${bgMouseX * -60}px, ${bgMouseY * -60}px)`;
+    if (glowOrb3) glowOrb3.style.transform = `translate(-50%, -50%) translate(${bgMouseX * 30}px, ${bgMouseY * 30}px)`;
+    
+    crosshairs.forEach((crosshair, idx) => {
+        const dir = idx % 2 === 0 ? 1 : -1;
+        crosshair.style.transform = `translate(${bgMouseX * 25 * dir}px, ${bgMouseY * 25 * dir}px)`;
+    });
+
+    requestAnimationFrame(updateBackgroundParallax);
+}
+
+// 3. Jalankan pergerakan parallax latar belakang
+updateBackgroundParallax();
+    </script>
+
+    <!-- Custom Premium Styles -->
+    <style>
+        /* Modern Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(18, 18, 18, 0.05);
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF4500;
+            border-radius: 10px;
+        }
+
+        /* ============================================================= */
+/* REKA BENTUK LATAR BELAKANG INTERAKTIF (GRID, ORBS & CROSSHAIR) */
+/* ============================================================= */
+
+/* Corak Grid Blueprint */
+.bg-spatial-grid {
+    background-image: 
+        linear-gradient(to right, rgba(18, 18, 18, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 18, 18, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center center;
+    will-change: transform;
+    transition: transform 0.1s ease-out;
+}
+
+.dark .bg-spatial-grid {
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center center;
+}
+
+/* Penanda Silang Filem (Crosshairs) */
+.film-crosshair {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    opacity: 0.5;
+    will-change: transform;
+    transition: transform 0.2s ease-out;
+}
+.film-crosshair::before, .film-crosshair::after {
+    content: '';
+    position: absolute;
+    background: #FF4500;
+}
+.film-crosshair::before {
+    top: 7px; left: 0; width: 16px; height: 2px;
+}
+.film-crosshair::after {
+    top: 0; left: 7px; width: 2px; height: 16px;
+}
+
+/* Limpahan Cahaya Ambient (Glow Orbs) */
+.glow-orb-coral {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 69, 0, 0.25) 0%, rgba(255, 69, 0, 0) 70%);
+    filter: blur(80px);
+    pointer-events: none;
+    will-change: transform;
+}
+
+.glow-orb-cyan {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 210, 255, 0.2) 0%, rgba(0, 210, 255, 0) 70%);
+    filter: blur(90px);
+    pointer-events: none;
+    will-change: transform;
+}
+
+
+        /* 3D Carousel container perspective */
+        .carousel-perspective {
+            perspective: 1400px;
+            overflow: visible;
+        }
+
+        /* 3D Rotator element - holds original rotated turntable angle */
+        .carousel-rotator {
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+
+        /* Individual Card setup with 3D backface handling */
+        .carousel-card-3d {
+            position: absolute;
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, filter, opacity;
+        }
+
+        /* Ensure card backs are clean */
+        .carousel-card-back {
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        /* Custom subtle marquee strip */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 20s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* SPA transitions for multi-page simulation views */
+        .page-view {
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+    </style>
+</head>
+<body class="bg-editorial-cream dark:bg-editorial-darkBg text-editorial-ink dark:text-editorial-cream font-sans transition-colors duration-500 overflow-x-hidden selection:bg-editorial-accent selection:text-white">
+
+    <!-- ============================================================= -->
+<!-- LAPISAN ELEMEN LATAR BELAKANG INTERAKTIF                       -->
+<!-- (Tampal ini betul-betul di bawah tag <body>)                  -->
+<!-- ============================================================= -->
+
+<!-- Lapisan Grid Spatial -->
+<div id="bg-grid-layer" class="fixed -inset-10 bg-spatial-grid pointer-events-none z-0"></div>
+
+<!-- Lapisan Cahaya Ambient & Film Crosshairs -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <div id="glow-orb-1" class="glow-orb-coral -top-32 -left-32"></div>
+    <div id="glow-orb-2" class="glow-orb-cyan -bottom-32 -right-32"></div>
+    <div id="glow-orb-3" class="glow-orb-coral top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-30"></div>
+    
+    <div class="film-crosshair crosshair-elem top-8 left-8"></div>
+    <div class="film-crosshair crosshair-elem top-8 right-8"></div>
+    <div class="film-crosshair crosshair-elem bottom-8 left-8"></div>
+    <div class="film-crosshair crosshair-elem bottom-8 right-8"></div>
+</div>
+
+    <!-- DYNAMIC INTERACTIVE BACKGROUND LAYER -->
+    <div id="bg-grid-layer" class="fixed -inset-10 bg-spatial-grid pointer-events-none z-0"></div>
+
+    <!-- CINEMATOGRAPHY AMBIENT & CROSSHAIR INTERACTIVE LAYER -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <div id="glow-orb-1" class="glow-orb-coral -top-32 -left-32"></div>
+        <div id="glow-orb-2" class="glow-orb-cyan -bottom-32 -right-32"></div>
+        <div id="glow-orb-3" class="glow-orb-coral top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-30"></div>
+        
+        <div class="film-crosshair crosshair-elem top-8 left-8"></div>
+        <div class="film-crosshair crosshair-elem top-8 right-8"></div>
+        <div class="film-crosshair crosshair-elem bottom-8 left-8"></div>
+        <div class="film-crosshair crosshair-elem bottom-8 right-8"></div>
+    </div>
+
+    <!-- Custom Interactive Cursor (Desktop) -->
+    <div id="cursor" class="custom-cursor hidden md:block"></div>
+    <div id="cursor-ring" class="custom-cursor-ring hidden md:block"></div>
+
+    <!-- Header/Navigation Bar -->
+    <header class="border-b border-editorial-ink/10 dark:border-editorial-cream/10 sticky top-0 bg-editorial-cream/80 dark:bg-editorial-darkBg/80 backdrop-blur-md z-40 transition-colors duration-300">
+        <div class="max-w-[1440px] mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+            
+            <!-- Logo & Date Info -->
+            <div class="flex items-center gap-6">
+                <a href="#exhibition" class="text-2xl md:text-3xl font-black tracking-[0.25em] text-editorial-ink dark:text-editorial-cream flex items-center hover:opacity-80 transition-opacity">
+                    PARALLAX
+                </a>
+                <span class="hidden lg:inline-block text-[11px] uppercase tracking-widest text-editorial-muted dark:text-editorial-darkMuted border-l border-editorial-ink/10 dark:border-editorial-cream/10 pl-6">
+                    Issue No. 04 &bull; <span id="current-date">July 2026</span>
+                </span>
+            </div>
+
+            <!-- Main SPA Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-wider">
+                <a href="#exhibition" class="hover:text-editorial-accent transition-colors nav-link relative py-1" data-route="exhibition">
+                    3D Exhibition
+                    <span class="nav-indicator absolute bottom-0 left-0 w-0 h-0.5 bg-editorial-accent transition-all duration-300"></span>
+                </a>
+                <a href="#chronicles" class="hover:text-editorial-accent transition-colors nav-link relative py-1" data-route="chronicles">
+                    Chronicles
+                    <span class="nav-indicator absolute bottom-0 left-0 w-0 h-0.5 bg-editorial-accent transition-all duration-300"></span>
+                </a>
+                <a href="#studio" class="hover:text-editorial-accent transition-colors nav-link relative py-1" data-route="studio">
+                    Studio & Philosophy
+                    <span class="nav-indicator absolute bottom-0 left-0 w-0 h-0.5 bg-editorial-accent transition-all duration-300"></span>
+                </a>
+            </nav>
+
+            <!-- Action Controls (Theme, Saved Bookmarks, Mobile Toggle) -->
+            <div class="flex items-center gap-4">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="p-2.5 rounded-full hover:bg-editorial-ink/5 dark:hover:bg-editorial-cream/5 transition-colors" aria-label="Toggle dark mode">
+                    <i class="fa-solid fa-moon text-lg dark:hidden"></i>
+                    <i class="fa-solid fa-sun text-lg hidden dark:block text-yellow-400"></i>
+                </button>
+
+                <!-- Bookmarked Reads Drawer Button -->
+                <button id="bookmarks-drawer-btn" class="relative p-2.5 rounded-full hover:bg-editorial-ink/5 dark:hover:bg-editorial-cream/5 transition-colors" aria-label="Saved Bookmarks">
+                    <i class="fa-regular fa-bookmark text-lg"></i>
+                    <span id="bookmark-badge" class="absolute -top-1 -right-1 bg-editorial-accent text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold hidden scale-0 transition-transform duration-300">0</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-full hover:bg-editorial-ink/5 dark:hover:bg-editorial-cream/5 transition-colors" aria-label="Open menu">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer Overlay -->
+    <div id="mobile-drawer" class="fixed inset-0 bg-editorial-cream dark:bg-editorial-darkBg z-50 flex flex-col justify-center items-center space-y-8 text-2xl font-serif tracking-widest -translate-y-full transition-transform duration-500 ease-in-out">
+        <button id="close-mobile-drawer" class="absolute top-6 right-6 p-3 rounded-full hover:bg-editorial-ink/5 dark:hover:bg-editorial-cream/5">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+        <a href="#exhibition" class="mobile-nav-link hover:text-editorial-accent transition-colors" data-route="exhibition">3D Exhibition</a>
+        <a href="#chronicles" class="mobile-nav-link hover:text-editorial-accent transition-colors" data-route="chronicles">Chronicles</a>
+        <a href="#studio" class="mobile-nav-link hover:text-editorial-accent transition-colors" data-route="studio">Studio & Philosophy</a>
+    </div>
+
+    <!-- Marquee Banner Strip -->
+    <div class="bg-editorial-ink text-editorial-cream dark:bg-editorial-cream dark:text-editorial-ink py-2 overflow-hidden border-y border-editorial-ink dark:border-editorial-cream">
+        <div class="flex whitespace-nowrap overflow-hidden">
+            <div class="animate-marquee flex gap-12 text-xs uppercase font-extrabold tracking-[0.3em]">
+                <span>• CURATED FOR THE CURIOUS</span>
+                <span>• STORIES THAT STAY</span>
+                <span>• CULTURE IN MOTION, READ BETWEEN THE TRENDS</span>
+                <span>• SEE BEYOND THE SURFACE</span>
+                <span>• CURATED FOR THE CURIOUS</span>
+                <span>• STORIES THAT STAY</span>
+                <span>• CULTURE IN MOTION, READ BETWEEN THE TRENDS</span>
+                <span>• SEE BEYOND THE SURFACE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN SPA WRAPPER VIEWS -->
+    <main class="relative min-h-[85vh]">
+
+        <!-- ========================================================= -->
+        <!-- PAGE 1: EXHIBITION (KINETIC CAROUSEL PORTAL)             -->
+        <!-- ========================================================= -->
+        <section id="page-exhibition" class="page-view opacity-100 translate-y-0 relative min-h-[85vh] flex flex-col items-center justify-center pt-12 pb-16 px-4 md:px-8 overflow-hidden">
+            
+            <!-- Abstract Background Glows -->
+            <div class="absolute top-1/4 left-1/4 w-[300px] h-[300px] rounded-full bg-editorial-accent/5 filter blur-[100px] pointer-events-none"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-blue-500/5 filter blur-[120px] pointer-events-none"></div>
+
+            <!-- Section Title & Subheading -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 z-10 select-none mb-10">
+                <span class="inline-flex items-center gap-2 px-3 py-1 bg-editorial-accent/10 text-editorial-accent rounded-full text-xs font-bold uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-editorial-accent animate-ping"></span> Kinetic Exhibition Space
+                </span>
+                <h1 class="text-4xl md:text-6xl font-serif tracking-tight leading-none text-editorial-ink dark:text-editorial-cream">
+                    Frames Of Creation
+                </h1>
+                <p class="text-sm md:text-base text-editorial-muted dark:text-editorial-darkMuted font-light max-w-xl mx-auto">
+                    Observing the details others scroll past—stories, people, places, and moments that deserve a closer look.
+                </p>
+            </div>
+
+            <!-- 3D CAROUSEL VIEWPORT -->
+            <div id="carousel-viewport" class="relative w-full max-w-[900px] h-[480px] md:h-[520px] bg-neutral-950 rounded-[32px] border-4 border-editorial-ink dark:border-zinc-800 shadow-2xl flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing select-none group">
+                
+                <!-- Grid Calibration Overlay Lines -->
+                <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
+                
+                <!-- Isometric Outer Turntable Angle Matcher -->
+                <div class="carousel-perspective w-full h-full flex items-center justify-center">
+                    <!-- 3D Spin Engine -->
+                    <div id="carousel-rotator" class="carousel-rotator relative w-[240px] h-[340px] flex items-center justify-center">
+                        <!-- Cards are dynamically injected and managed inside JS -->
+                    </div>
+                </div>
+
+                <!-- Interactive HUD overlay displaying spin velocity metrics -->
+                <div class="absolute bottom-6 left-6 hidden sm:flex items-center gap-4 bg-black/60 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/10 text-white text-xs pointer-events-none">
+                    <div>
+                        <span class="text-[9px] uppercase tracking-widest text-editorial-darkMuted block">Orbit Speed</span>
+                        <span id="speed-meter" class="font-mono font-bold text-editorial-accent">0.25°/f</span>
+                    </div>
+                    <div class="border-l border-white/10 pl-4">
+                        <span class="text-[9px] uppercase tracking-widest text-editorial-darkMuted block">Angle</span>
+                        <span id="angle-meter" class="font-mono font-bold">0°</span>
+                    </div>
+                </div>
+
+                <!-- Swipe/Drag Prompt Hint Overlay -->
+                <div class="absolute bottom-6 right-6 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 text-white/80 text-xs pointer-events-none transition-all duration-300 group-hover:bg-editorial-accent group-hover:text-white">
+                    <i class="fa-solid fa-hand-pointer animate-bounce"></i>
+                    <span>Toss to spin & explore</span>
+                </div>
+
+                <!-- Auto Rotate Mode Indicator -->
+                <div id="rotation-badge" class="absolute top-6 right-6 flex items-center gap-2 bg-editorial-accent/95 text-white text-xs px-3 py-1.5 rounded-full font-bold uppercase tracking-widest shadow-md">
+                    <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+                    <span id="rotation-badge-text">Auto Orbit Active</span>
+                </div>
+            </div>
+
+            <!-- Interactive Control Bar below Carousel -->
+            <div class="flex flex-wrap items-center justify-center gap-4 mt-8 z-10">
+                <button id="toggle-orbit-btn" class="px-5 py-2.5 bg-editorial-ink dark:bg-white text-editorial-cream dark:text-editorial-ink text-xs font-extrabold uppercase tracking-widest rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                    <i id="orbit-btn-icon" class="fa-solid fa-pause"></i>
+                    <span id="orbit-btn-label">Pause Orbit</span>
+                </button>
+                <button id="reset-angle-btn" class="px-5 py-2.5 bg-white dark:bg-zinc-800 text-editorial-ink dark:text-editorial-cream text-xs font-extrabold uppercase tracking-widest rounded-full shadow-md border border-editorial-ink/10 dark:border-white/10 hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Reset View Angle</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 2: CHRONICLES (SEARCH & DETAILED GRID ARCHIVE)       -->
+        <!-- ========================================================= -->
+        <section id="page-chronicles" class="page-view opacity-0 translate-y-4 hidden max-w-[1440px] mx-auto px-4 md:px-8 py-16">
+            
+            <!-- Page Header + Active Filtering -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12 pb-6 border-b border-editorial-ink/10 dark:border-editorial-cream/10">
+                <div class="space-y-3">
+                    <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-editorial-accent">Curated Chronicles Directory</span>
+                    <h2 class="text-3xl md:text-5xl font-serif tracking-tight">Production Secrets Library</h2>
+                    <p class="text-xs md:text-sm text-editorial-muted dark:text-editorial-darkMuted font-light">Explore, search, and bookmark custom editorial records.</p>
+                </div>
+                
+                <!-- Advanced Search input -->
+                <div class="relative w-full md:max-w-xs">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-magnifying-glass text-xs text-editorial-muted"></i>
+                    </span>
+                    <input type="text" id="archive-search-input" placeholder="Search essays..." class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-editorial-ink/10 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-editorial-ink dark:text-editorial-cream placeholder-editorial-muted focus:outline-none focus:border-editorial-accent focus:ring-1 focus:ring-editorial-accent transition-all" />
+                </div>
+            </div>
+
+            <!-- Horizontal Category Navigation Tabs -->
+            <div class="flex flex-wrap gap-2 mb-10">
+                <button class="filter-btn active px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-editorial-accent text-white" data-category="all">
+                    All Essays
+                </button>
+                <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-editorial-muted dark:text-editorial-darkMuted bg-neutral-200/50 dark:bg-zinc-800/50 hover:text-editorial-accent transition-all" data-category="CINEMATOGRAPHY">
+                    CINEMATOGRAPHY
+                </button>
+                <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-editorial-muted dark:text-editorial-darkMuted bg-neutral-200/50 dark:bg-zinc-800/50 hover:text-editorial-accent transition-all" data-category="PRODUCTION DESIGN">
+                    PRODUCTION DESIGN
+                </button>
+                <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-editorial-muted dark:text-editorial-darkMuted bg-neutral-200/50 dark:bg-zinc-800/50 hover:text-editorial-accent transition-all" data-category="ON SET">
+                    ON SET
+                </button>
+            </div>
+
+            <!-- Asymmetric Editorial Grid Cards -->
+            <div id="articles-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Dynamic items populated dynamically in JS -->
+            </div>
+
+            <!-- No results view container -->
+            <div id="no-search-results" class="hidden h-64 flex flex-col items-center justify-center text-center space-y-3">
+                <i class="fa-regular fa-face-frown-open text-3xl text-editorial-muted/50"></i>
+                <h4 class="text-sm uppercase font-bold tracking-widest text-editorial-ink dark:text-editorial-cream">No Records Match Your Search</h4>
+                <p class="text-xs text-editorial-muted dark:text-editorial-darkMuted max-w-xs">Try adjusting your keywords or filtering pills above.</p>
+            </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 3: STUDIO & PHILOSOPHY (Split Brand Vision & Form)   -->
+        <!-- ========================================================= -->
+        <section id="page-studio" class="page-view opacity-0 translate-y-4 hidden bg-white dark:bg-zinc-900 border-b border-editorial-ink/10 dark:border-white/10 py-16 px-4 md:px-8 relative overflow-hidden transition-colors duration-300">
+            <div class="max-w-[1440px] mx-auto space-y-20">
+                
+                <!-- Main Header Split layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-6 space-y-8">
+                        <span class="inline-block text-xs font-extrabold uppercase tracking-[0.3em] text-editorial-accent">THE LANGUAGE OF FILM</span>
+                        <h3 class="text-4xl md:text-6xl font-serif tracking-tight leading-none text-editorial-ink dark:text-editorial-cream">
+                            Exploring the Craft Behind Every Frame.
+                        </h3>
+                        <p class="text-sm md:text-base text-editorial-muted dark:text-editorial-darkMuted leading-relaxed font-light">
+                            PARALLAX explores the unseen artistry behind filmmaking—from cinematography and production design to visual effects and practical craftsmanship. Every article uncovers the creative decisions that shape the films we remember.
+                        </p>
+                        <div class="flex flex-wrap gap-6">
+                            <div class="border-l-4 border-editorial-accent pl-4">
+                                <span class="block text-2xl font-serif italic text-editorial-ink dark:text-editorial-cream">Curated Perspectives</span>
+                                <span class="text-xs text-editorial-muted dark:text-editorial-darkMuted">Thoughtful essays exploring the craft of cinema</span>
+                            </div>
+                            <div class="border-l-4 border-editorial-accent pl-4">
+                                <span class="block text-2xl font-serif italic text-editorial-ink dark:text-editorial-cream">Built By Design</span>
+                                <span class="text-xs text-editorial-muted dark:text-editorial-darkMuted">Showcasing the worlds created through production design</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Showcase Image Block -->
+                    <div class="lg:col-span-6 relative group h-[400px] rounded-[24px] overflow-hidden border border-editorial-ink/10 dark:border-white/10 shadow-2xl">
+                        <img src="img/studio.jpg" 
+                             class="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 transition-transform duration-700" 
+                             alt="Creative abstract visual decoration"
+                             onerror="this.src='https://placehold.co/1200x800/121212/ffffff?text=PARALLAX+Exhibition'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-8 text-white">
+                            <div class="space-y-2">
+                                <span class="text-xs font-bold uppercase tracking-widest text-editorial-accent">PARALLAX STUDIO</span>
+                                <h4 class="text-2xl font-serif">The Art of Invisible Storytelling</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Studio Interactive Service Matrix Capabilities -->
+                <div class="border-t border-editorial-ink/10 dark:border-white/10 pt-16">
+                    <div class="text-center max-w-2xl mx-auto space-y-3 mb-12">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-editorial-accent block">THE PARALLAX MANIFESTO</span>
+                        <h4 class="text-3xl font-serif">Curating Digital Horizons</h4>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="p-8 bg-neutral-50 dark:bg-zinc-800/40 border border-editorial-ink/5 dark:border-white/5 rounded-2xl space-y-4">
+                            <span class="text-editorial-accent text-3xl font-serif italic block">01</span>
+                            <h5 class="text-lg font-bold">Visual Language</h5>
+                            <p class="text-xs text-editorial-muted dark:text-editorial-darkMuted font-light leading-relaxed">
+                                How filmmakers communicate emotion without words.
+                            </p>
+                        </div>
+                        <div class="p-8 bg-neutral-50 dark:bg-zinc-800/40 border border-editorial-ink/5 dark:border-white/5 rounded-2xl space-y-4">
+                            <span class="text-editorial-accent text-3xl font-serif italic block">02</span>
+                            <h5 class="text-lg font-bold">World Building</h5>
+                            <p class="text-xs text-editorial-muted dark:text-editorial-darkMuted font-light leading-relaxed">
+                                The architecture, props, and spaces that bring stories to life.
+                            </p>
+                        </div>
+                        <div class="p-8 bg-neutral-50 dark:bg-zinc-800/40 border border-editorial-ink/5 dark:border-white/5 rounded-2xl space-y-4">
+                            <span class="text-editorial-accent text-3xl font-serif italic block">03</span>
+                            <h5 class="text-lg font-bold">Creative Innovation</h5>
+                            <p class="text-xs text-editorial-muted dark:text-editorial-darkMuted font-light leading-relaxed">
+                                Exploring the technologies and techniques transforming modern cinema.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Project Brief Questionnaire Form -->
+                <div class="max-w-3xl mx-auto bg-neutral-50 dark:bg-zinc-950 border border-editorial-ink/10 dark:border-zinc-800 p-8 md:p-12 rounded-[24px]">
+                    <div class="text-center space-y-2 mb-8">
+                        <h4 class="text-2xl md:text-3xl font-serif">Start an Agency Brief</h4>
+                        <p class="text-xs uppercase tracking-widest text-editorial-muted">Collaborate with the Parallax creative design deck</p>
+                    </div>
+
+                    <form id="contact-brief-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-1.5">
+                                <label class="text-[10px] uppercase font-bold tracking-wider text-editorial-muted">Full Name *</label>
+                                <input type="text" required class="w-full bg-white dark:bg-zinc-900 border border-editorial-ink/10 dark:border-zinc-800 focus:border-editorial-accent dark:focus:border-editorial-accent focus:outline-none rounded-xl p-3 text-xs" placeholder="Jane Doe" />
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="text-[10px] uppercase font-bold tracking-wider text-editorial-muted">Email Address *</label>
+                                <input type="email" required class="w-full bg-white dark:bg-zinc-900 border border-editorial-ink/10 dark:border-zinc-800 focus:border-editorial-accent dark:focus:border-editorial-accent focus:outline-none rounded-xl p-3 text-xs" placeholder="jane@example.com" />
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-[10px] uppercase font-bold tracking-wider text-editorial-muted block mb-2">Primary Aesthetic Goal</label>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" class="form-pill px-4 py-2 bg-white dark:bg-zinc-900 border border-editorial-ink/10 dark:border-zinc-800 text-xs rounded-full hover:border-editorial-accent hover:text-editorial-accent transition-all duration-300" onclick="toggleFormPill(this)">
+                                    Interactive 3D Space
+                                </button>
+                                <button type="button" class="form-pill px-4 py-2 bg-white dark:bg-zinc-900 border border-editorial-ink/10 dark:border-zinc-800 text-xs rounded-full hover:border-editorial-accent hover:text-editorial-accent transition-all duration-300" onclick="toggleFormPill(this)">
+                                    Bespoke Typography
+                                </button>
+                                <button type="button" class="form-pill px-4 py-2 bg-white dark:bg-zinc-900 border border-editorial-ink/10 dark:border-zinc-800 text-xs rounded-full hover:border-editorial-accent hover:text-editorial-accent transition-all duration-300" onclick="toggleFormPill(this)">
+                                    Identity Design
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-[10px] uppercase font-bold tracking-wider text-editorial-muted">Narrative Objective *</label>
+                            <textarea required rows="4" class="w-full bg-white dark:bg-zinc-900 border border-editorial-ink/10 dark:border-zinc-800 focus:border-editorial-accent dark:focus:border-editorial-accent focus:outline-none rounded-xl p-3 text-xs resize-none" placeholder="Detail your project guidelines and branding challenges..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-editorial-accent text-white text-xs font-black uppercase tracking-widest rounded-xl hover:scale-[1.01] active:scale-95 transition-all">
+                            Transmit Studio Brief
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- EDITORIAL FOOTER -->
+    <footer class="bg-editorial-cream dark:bg-editorial-darkBg border-t border-editorial-ink/10 dark:border-zinc-800 py-16 px-4 md:px-8 transition-colors duration-300">
+        <div class="max-w-[1440px] mx-auto space-y-12">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-12 border-b border-editorial-ink/10 dark:border-zinc-800">
+                
+                <div class="lg:col-span-6 space-y-6">
+                    <h2 class="text-3xl md:text-5xl font-black tracking-[0.25em] text-editorial-ink dark:text-editorial-cream">
+                        PARALLAX
+                    </h2>
+                    <p class="text-sm text-editorial-muted dark:text-editorial-darkMuted leading-relaxed max-w-md font-light">
+                        Observing the details others scroll past—stories, people, places, and moments that deserve a closer look.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-6 grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div class="space-y-4">
+                        <h5 class="text-xs font-extrabold uppercase tracking-widest text-editorial-accent">Sectors</h5>
+                        <ul class="space-y-2 text-xs font-bold text-editorial-muted dark:text-editorial-darkMuted uppercase tracking-wider">
+                            <li><a href="#exhibition" class="hover:text-editorial-accent transition-colors">3D Gallery</a></li>
+                            <li><a href="#chronicles" class="hover:text-editorial-accent transition-colors">Database</a></li>
+                            <li><a href="#studio" class="hover:text-editorial-accent transition-colors">Visual Vision</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h5 class="text-xs font-extrabold uppercase tracking-widest text-editorial-accent">Connect</h5>
+                        <ul class="space-y-2 text-xs font-bold text-editorial-muted dark:text-editorial-darkMuted uppercase tracking-wider">
+                            <li><a href="#" class="hover:text-editorial-accent transition-colors">Editorial HQ</a></li>
+                            <li><a href="#" class="hover:text-editorial-accent transition-colors">Newsletter</a></li>
+                            <li><a href="#" class="hover:text-editorial-accent transition-colors">Credits</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom panel -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-editorial-muted dark:text-editorial-darkMuted font-medium">
+                <div>
+                    &copy; 2026 PARALLAX Magazine. 
+                </div>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-editorial-accent transition-colors">Privacy Charter</a>
+                    <span>&bull;</span>
+                    <a href="#" class="hover:text-editorial-accent transition-colors">Terms of Exhibit</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE ESSAY READING MODAL -->
+    <div id="read-modal" class="fixed inset-0 bg-editorial-ink/90 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-editorial-cream dark:bg-editorial-darkCard w-full max-w-3xl rounded-[24px] max-h-[90vh] overflow-hidden flex flex-col shadow-2xl relative border border-editorial-ink/10 dark:border-white/10 transform translate-y-8 transition-transform duration-500">
+            
+            <!-- Read Progress Indicator bar -->
+            <div id="modal-read-progress" class="absolute top-0 left-0 h-1 bg-editorial-accent transition-all duration-100" style="width: 0%"></div>
+            
+            <!-- Modal Header controls -->
+            <div class="p-6 border-b border-editorial-ink/10 dark:border-white/5 flex items-center justify-between bg-editorial-cream/50 dark:bg-editorial-darkCard/50 backdrop-blur-sm">
+                <span id="modal-category" class="text-xs font-extrabold uppercase tracking-[0.2em] text-editorial-accent">SURREALISM</span>
+                <div class="flex items-center gap-3">
+                    <button id="modal-bookmark-btn" class="p-2.5 rounded-full hover:bg-editorial-ink/5 dark:hover:bg-white/5 transition-colors" title="Save to Reading List">
+                        <i class="fa-regular fa-bookmark text-lg"></i>
+                    </button>
+                    <button id="close-modal-btn" class="p-2.5 rounded-full hover:bg-editorial-ink/5 dark:hover:bg-white/5 transition-colors" title="Close Reading Panel">
+                        <i class="fa-solid fa-times text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Article Content -->
+            <div id="modal-scroll-body" class="p-8 md:p-12 overflow-y-auto space-y-6">
+                <h3 id="modal-title" class="text-3xl md:text-5xl font-serif tracking-tight text-editorial-ink dark:text-editorial-cream leading-tight">
+                    The Flower of Spatial Dreamscapes
+                </h3>
+                
+                <div class="flex items-center gap-4 text-xs text-editorial-muted dark:text-editorial-darkMuted py-2 border-y border-editorial-ink/5 dark:border-white/5">
+                    <span id="modal-date">JULY 13, 2026</span>
+                    <span>&bull;</span>
+                    <span id="modal-readtime">3 min read</span>
+                </div>
+
+                <div id="modal-content" class="text-sm md:text-base leading-relaxed text-editorial-muted dark:text-editorial-darkMuted font-light space-y-4">
+                    <!-- Text paragraphs dynamically injected -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- BOOKMARKS DRAWER SLIDE-OUT PANEL -->
+    <div id="bookmarks-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-white dark:bg-zinc-900 border-l border-editorial-ink/10 dark:border-zinc-800 z-50 transform translate-x-full transition-transform duration-500 shadow-2xl flex flex-col">
+        <div class="p-6 border-b border-editorial-ink/10 dark:border-zinc-800 flex items-center justify-between">
+            <h4 class="text-lg font-serif tracking-tight text-editorial-ink dark:text-editorial-cream flex items-center gap-2">
+                <i class="fa-solid fa-bookmark text-editorial-accent"></i> Reading List
+            </h4>
+            <button id="close-drawer-btn" class="p-2.5 rounded-full hover:bg-editorial-ink/5 dark:hover:bg-white/5 transition-colors">
+                <i class="fa-solid fa-times text-base"></i>
+            </button>
+        </div>
+
+        <!-- Bookmarked Items List Container -->
+        <div id="drawer-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Populated via Javascript -->
+        </div>
+
+        <div class="p-6 border-t border-editorial-ink/10 dark:border-zinc-800 bg-neutral-50 dark:bg-zinc-950/40">
+            <button id="clear-bookmarks-btn" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white text-xs font-bold uppercase tracking-widest rounded-lg transition-colors">
+                Clear Saved Chronicles
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST POPUP NOTIFICATION WRAPPER -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-editorial-ink text-editorial-cream dark:bg-white dark:text-editorial-ink text-xs px-5 py-3.5 rounded-xl font-bold uppercase tracking-wider shadow-2xl z-50 translate-y-12 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-editorial-accent"></i>
+        <span id="toast-message">Chronicle Saved!</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CORE JAVASCRIPT: ROUTING, ENGINE PHYSICS, AND SEARCH      -->
+    <!-- ========================================================= -->
+    <script>
+        // Set dynamic date in header
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString('en-US', {month: 'long', year: 'numeric'});
+
+        // Editorial Article Database (Perfect visual matching to Screenshot 2026-07-12 163916.png)
+        const ARTICLES_DB = [
+            {
+                id: "art-1",
+                category: "CINEMATOGRAPHY",
+                title: "Interstellar",
+                date: "July 12, 2026",
+                readTime: "5 MIN READ",
+                summary: "Every frame of Interstellar is carefully crafted to immerse audiences in the beauty and mystery of space while grounding the story in emotional realism.",
+                image: "./img/interstellar1.jpg",
+                fullText: "<p>The cinematography of Interstellar (2014), led by cinematographer Hoyte van Hoytema, is widely praised for its realistic and immersive approach to filmmaking. Director Christopher Nolan chose to film many scenes using 70mm IMAX cameras, capturing stunning detail and a strong sense of scale. Instead of relying heavily on green screens, the production used practical sets, real locations, and natural lighting to create a more authentic experience for both the actors and the audience. The camera movements were carefully designed to reflect realistic perspectives in space, often being attached to the spacecraft rather than floating freely. Combined with breathtaking landscapes and thoughtful framing, the cinematography enhances the film's emotional storytelling while making the vastness of space feel both beautiful and believable.</p>"
+            },
+            {
+                id: "art-2",
+                category: "PRODUCTION DESIGN",
+                title: "Parasite",
+                date: "July 10, 2026",
+                readTime: "4 MIN READ",
+                summary: "How Parasite production designer Lee Ha Jun built the film's iconic house",
+                image: "./img/parasite1.jpg",
+                fullText: "<p>The production design of *Parasite* (2019), created by production designer Lee Ha-jun, was essential in bringing the film's world to life. Rather than filming in an existing house, the iconic Park family home was designed and built entirely from scratch to meet director Bong Joon-ho's vision. Every room, corridor, staircase, and window was carefully planned using 3D simulations, allowing the filmmakers to control camera angles, lighting, and actor movement with precision. Great attention was given to every architectural detail, furniture placement, and interior decoration to ensure the house looked like a genuine luxury residence instead of a film set. This meticulous approach allowed the production design to seamlessly support the story while creating one of the most memorable and realistic film sets in modern cinema.</p>"
+            },
+            {
+                id: "art-3",
+                category: "PRODUCTION DESIGN",
+                title: "Alice in Wonderland",
+                date: "July 08, 2026",
+                readTime: "3 MIN READ",
+                summary: "Robert Stromberg transforms Alice in Wonderland into a visually rich fantasy world filled with imagination and wonder.",
+                image: "./img/aliceinwonderland.jpg",
+                fullText: "<p>The production design of *Alice in Wonderland* (2010), led by **Robert Stromberg**, brought Lewis Carroll's fantasy world to life through imaginative set designs and detailed concept art. Working closely with director **Tim Burton**, Stromberg spent months developing sketches and visual ideas that matched Burton's distinctive gothic style. Inspired by both Carroll's original books and Burton's previous films, the team created environments that balanced whimsical fantasy with darker, dreamlike elements. By combining traditional design techniques with digital visualisation, every location was carefully crafted to create a unique and immersive world that perfectly reflected the film's magical atmosphere.</p>"
+            },
+            {
+                id: "art-4",
+                category: "ON SET",
+                title: "As Above, So Below",
+                date: "July 05, 2026",
+                readTime: "3 MIN READ",
+                summary: "A haunting set through the real Paris Catacombs, using its underground architecture, atmosphere, and detailed environment to build a terrifying cinematic world.",
+                image: "./img/asabovesobelow.jpg",
+                fullText: "<p>The on-set production of *As Above, So Below* (2014) was unique because the film was shot inside the real **Paris Catacombs**, a location rarely accessible for filmmaking. The production became one of the first major movie projects to receive permission to film in the underground tunnels, allowing the filmmakers to capture the authentic atmosphere of the historic site. The crew faced extreme challenges while working hundreds of feet below Paris, including tight spaces, limited lighting, and difficult working conditions. To maintain realism, the actors navigated the actual catacombs instead of a recreated set, with the environment naturally shaping the film’s tense and claustrophobic mood. This unusual filming process helped create a more immersive horror experience and made the location itself an important part of the story.</p>"
+            },
+            {
+                id: "art-5",
+                category: "CINEMATOGRAPHY",
+                title: "The Batman",
+                date: "July 03, 2026",
+                readTime: "2 MIN READ",
+                summary: "A dark and cinematic portrayal of Gotham through powerful lighting and visual atmosphere.",
+                image: "./img/batman.jpg",
+                fullText: "<p>The cinematography of *The Batman* (2022), led by cinematographer Greig Fraser, creates a dark and atmospheric vision of Gotham City through a combination of practical lighting, controlled camera movement, and noir-inspired visuals. One of the film’s unique approaches was Fraser’s use of naturalistic lighting, where every light source was designed to feel like it existed within the scene, such as streetlights, neon signs, and car headlights. The film was also shot digitally using *ARRI Alexa LF cameras with large-format lenses*, allowing the team to capture detailed images with shallow depth of field and a cinematic look. Instead of making Batman appear as a superhero figure, the camera often stays close to him, creating a sense of mystery and placing audiences directly into his perspective. Through its rain-soaked streets, deep shadows, and carefully crafted compositions, The Batman uses cinematography to build a realistic, dark, and immersive version of Gotham.</p>"
+            },
+            {
+                id: "art-6",
+                category: "ON SET",
+                title: "Top Gun: Maverick",
+                date: "June 28, 2026",
+                readTime: "5 MIN READ",
+                summary: "They risked motion sickness, intense training, and real flights to create Hollywood’s most realistic aviation scenes.",
+                image: "./img/maverick.jpg",
+                fullText: "<p>Top Gun: Maverick became one of Hollywood’s most challenging productions because the filmmakers focused on creating a realistic experience instead of depending heavily on CGI. One of the most impressive behind-the-scenes facts is that Tom Cruise and the cast did not use stunt doubles for the aerial scenes. Instead, the actors went through a three-month flight training programme to prepare themselves for filming inside real F/A-18 fighter jets. During filming, they had to handle intense G-forces, operate their own cameras inside the cockpit, and perform while experiencing the real pressure of flying at high speeds. Some actors even suffered from motion sickness, making their reactions of fear, stress, and exhaustion completely genuine. Since the crew could not control the cameras during flight, the actors captured their own performances using IMAX-quality cameras placed inside the jets. Through this challenging process, Top Gun: Maverick delivered realistic flight scenes that made audiences feel as if they were truly experiencing the danger and adrenaline of being a fighter pilot.</p>"
+            }
+        ];
+
+        // State variables
+        let activePage = "exhibition";
+        let savedArticles = JSON.parse(localStorage.getItem('parallax_saved_bookmarks') || '[]');
+        let isDarkMode = document.documentElement.classList.contains('dark');
+
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        const cursorRing = document.getElementById('cursor-ring');
+
+        document.addEventListener('mousemove', (e) => {
+            if (!cursor || !cursorRing) return;
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            // Smoothed follow-ring animation
+            cursorRing.animate({
+                left: e.clientX + 'px',
+                top: e.clientY + 'px'
+            }, { duration: 150, fill: "forwards" });
+        });
+
+        // Custom pointer-morph modifiers to emulate Dribbble hover aesthetics
+        function configureCursorHoverStates() {
+            document.querySelectorAll('a, button, .form-pill, [role="button"]').forEach(elem => {
+                elem.addEventListener('mouseenter', () => {
+                    cursor.classList.add('scale-150', 'bg-white');
+                    cursorRing.classList.add('scale-75');
+                });
+                elem.addEventListener('mouseleave', () => {
+                    cursor.classList.remove('scale-150', 'bg-white');
+                    cursorRing.classList.remove('scale-75');
+                });
+            });
+
+            // Viewport drag cursor state
+            const carouselViewport = document.getElementById('carousel-viewport');
+            if (carouselViewport) {
+                carouselViewport.addEventListener('mouseenter', () => {
+                    cursorRing.classList.add('expand-drag');
+                    cursorRing.textContent = "drag";
+                });
+                carouselViewport.addEventListener('mouseleave', () => {
+                    cursorRing.classList.remove('expand-drag');
+                    cursorRing.textContent = "";
+                });
+            }
+        }
+
+        // Toggle Dark/Light Mode
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            isDarkMode = document.documentElement.classList.contains('dark');
+            showToast(isDarkMode ? "Editorial Dark Theme Active" : "Editorial Cream Theme Active");
+        });
+
+        // 3D CAROUSEL CORE LOGIC (With Inertial throw and depth calculations)
+        const carouselRotator = document.getElementById('carousel-rotator');
+        
+        let rotY = 0;             // Cumulative rotation degree
+        let targetRotY = 0;       // Lerped target rotation degree
+        let velocity = 0;         // Spin momentum velocity
+        let isDragging = false;
+        let startX = 0;
+        let lastX = 0;
+        let autoOrbit = true;
+        const orbitSpeed = 0.25;  // Default orbit crawl
+        const friction = 0.95;    // Momentum decay factor
+
+        // Constants matching Screenshot 2026-07-12 163916.png layout orientation
+        const BASE_TILT_X = 12;   
+        const BASE_TILT_Z = -4;   
+        const totalCards = ARTICLES_DB.length;
+        const radius = 280;       // Spacing radius cylinder
+
+        function initialize3DCarousel() {
+            if (!carouselRotator) return;
+            carouselRotator.innerHTML = '';
+            
+            ARTICLES_DB.forEach((article, index) => {
+                const angle = (index / totalCards) * 360; 
+                
+                const card = document.createElement('div');
+                card.className = "carousel-card-3d w-[150px] h-[210px] cursor-pointer rounded-2xl overflow-hidden shadow-2xl border border-white/10 hover:border-editorial-accent";
+                card.setAttribute('data-base-angle', angle);
+                card.setAttribute('data-id', article.id);
+
+                card.innerHTML = `
+                    <div class="absolute inset-0 w-full h-full select-none">
+                        <img src="${article.image}" alt="${article.title}" class="w-full h-full object-cover pointer-events-none select-none" onerror="this.src='https://placehold.co/150x210/121212/ffffff?text=${article.title}'">
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-3 text-white">
+                            <span class="text-[9px] font-extrabold uppercase tracking-widest text-editorial-accent block">${article.category}</span>
+                            <span class="text-xs font-serif leading-tight line-clamp-2">${article.title}</span>
+                        </div>
+                    </div>
+                    <!-- Double-sided layout flip side -->
+                    <div class="carousel-card-back absolute inset-0 w-full h-full bg-editorial-ink dark:bg-zinc-800 p-4 flex flex-col justify-between text-white border border-white/10 rounded-2xl select-none">
+                        <div class="space-y-1">
+                            <span class="text-[8px] font-extrabold uppercase tracking-widest text-editorial-accent block">ISSUE NO. 04</span>
+                            <h5 class="text-sm font-serif leading-tight line-clamp-3">${article.title}</h5>
+                        </div>
+                        <span class="text-[9px] uppercase tracking-wider text-editorial-darkMuted">Click to Read &bull; ${article.readTime}</span>
+                    </div>
+                `;
+
+                // Interactive transitions
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = `rotateY(${angle}deg) translateZ(${radius + 20}px) scale(1.05)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    updateSingleCardTransformation(card, angle);
+                });
+
+                card.addEventListener('click', (e) => {
+                    // Prevent accidental clicks during rapid flick spins
+                    if (Math.abs(velocity) > 0.8) return; 
+                    openReadingModal(article.id);
+                });
+
+                carouselRotator.appendChild(card);
+            });
+
+            updateTurntableMatrix();
+        }
+
+        // Apply visual transformation matrices to single cards
+        function updateSingleCardTransformation(card, baseAngle) {
+            // Absolute rotation relative to dynamic world coordinates
+            const relativeAngle = (baseAngle + rotY) % 360;
+            const radians = (relativeAngle * Math.PI) / 180;
+            
+            // Calculate relative distance on Z axis to implement depth blurs
+            const zPosition = Math.cos(radians) * radius;
+            
+            // Map depth positions to properties (Front is fully focused, back is dimmed & blurred)
+            const normalizedZ = (zPosition + radius) / (2 * radius); // 0 to 1 scale
+            
+            const scale = 0.7 + (normalizedZ * 0.4);       // 0.7 to 1.1 scale
+            const opacity = 0.25 + (normalizedZ * 0.75);    // 0.25 to 1.0 opacity
+            const blurAmount = (1 - normalizedZ) * 6;      // 0px to 6px blur depth
+
+            card.style.transform = `rotateY(${baseAngle}deg) translateZ(${radius}px) scale(${scale})`;
+            card.style.opacity = opacity;
+            card.style.filter = `blur(${blurAmount}px)`;
+            
+            // Disable clickability for objects directly in the background
+            if (normalizedZ < 0.3) {
+                card.style.pointerEvents = 'none';
+            } else {
+                card.style.pointerEvents = 'auto';
+            }
+        }
+
+        // Main updates on spatial projection of whole carousel turntable
+        function updateTurntableMatrix() {
+            if (!carouselRotator) return;
+            carouselRotator.style.transform = `rotateX(${BASE_TILT_X}deg) rotateZ(${BASE_TILT_Z}deg) rotateY(${rotY}deg)`;
+            
+            // Tick all card elements to recalculate individual focus layers
+            const cards = carouselRotator.querySelectorAll('.carousel-card-3d');
+            cards.forEach(card => {
+                const baseAngle = parseFloat(card.getAttribute('data-base-angle'));
+                updateSingleCardTransformation(card, baseAngle);
+            });
+
+            // Update UI diagnostics dashboard
+            document.getElementById('angle-meter').innerText = `${Math.floor(Math.abs(rotY) % 360)}°`;
+            document.getElementById('speed-meter').innerText = `${(Math.abs(velocity) + (autoOrbit ? orbitSpeed : 0)).toFixed(2)}°/f`;
+        }
+
+        // Drag/Pointer event listeners
+        const carouselViewport = document.getElementById('carousel-viewport');
+        if (carouselViewport) {
+            carouselViewport.addEventListener('mousedown', startDrag);
+            carouselViewport.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) startDrag(e.touches[0]);
+            }, { passive: true });
+        }
+
+        document.addEventListener('mousemove', handleDrag);
+        document.addEventListener('touchmove', (e) => {
+            if (isDragging && e.touches.length === 1) {
+                handleDrag(e.touches[0]);
+            }
+        });
+
+        document.addEventListener('mouseup', endDrag);
+        document.addEventListener('touchend', endDrag);
+
+        function startDrag(e) {
+            isDragging = true;
+            autoOrbit = false;
+            startX = e.clientX;
+            lastX = e.clientX;
+            velocity = 0; // Reset previous velocity
+            updateOrbitControlsUI();
+        }
+
+        function handleDrag(e) {
+            if (!isDragging) return;
+            const deltaX = e.clientX - lastX;
+            lastX = e.clientX;
+
+            // Frame displacement maps directly to kinetic force velocity
+            velocity = deltaX * 0.45;
+            targetRotY += velocity;
+        }
+
+        function endDrag() {
+            if (isDragging) {
+                isDragging = false;
+            }
+        }
+
+        // Physics Lerping & Inertial decay tracking loops
+        function animationTick() {
+            if (autoOrbit) {
+                targetRotY -= orbitSpeed;
+            } else if (!isDragging) {
+                // Apply drag friction values to decay current speed
+                velocity *= friction;
+                targetRotY += velocity;
+                
+                // Fallback to absolute rest if drift becomes microscopically small
+                if (Math.abs(velocity) < 0.01) {
+                    velocity = 0;
+                }
+            }
+
+            // Smooth linear interpolation formula
+            rotY += (targetRotY - rotY) * 0.12;
+            updateTurntableMatrix();
+            requestAnimationFrame(animationTick);
+        }
+
+        // Orbit Dashboard controls
+        const toggleOrbitBtn = document.getElementById('toggle-orbit-btn');
+        const orbitBtnIcon = document.getElementById('orbit-btn-icon');
+        const orbitBtnLabel = document.getElementById('orbit-btn-label');
+        const rotationBadge = document.getElementById('rotation-badge');
+        const rotationBadgeText = document.getElementById('rotation-badge-text');
+        const resetAngleBtn = document.getElementById('reset-angle-btn');
+
+        function updateOrbitControlsUI() {
+            if (!toggleOrbitBtn) return;
+            if (autoOrbit) {
+                orbitBtnIcon.className = "fa-solid fa-pause";
+                orbitBtnLabel.innerText = "Pause Orbit";
+                if (rotationBadge) {
+                    rotationBadge.className = "absolute top-6 right-6 flex items-center gap-2 bg-editorial-accent/95 text-white text-xs px-3 py-1.5 rounded-full font-bold uppercase tracking-widest shadow-md scale-100 transition-all";
+                    rotationBadgeText.innerText = "Auto Orbit Active";
+                }
+            } else {
+                orbitBtnIcon.className = "fa-solid fa-play";
+                orbitBtnLabel.innerText = "Start Auto-Orbit";
+                if (rotationBadge) {
+                    rotationBadge.className = "absolute top-6 right-6 flex items-center gap-2 bg-zinc-800 text-neutral-400 text-xs px-3 py-1.5 rounded-full font-bold uppercase tracking-widest shadow-md transition-all";
+                    rotationBadgeText.innerText = "Manual Control Mode";
+                }
+            }
+        }
+
+        if (toggleOrbitBtn) {
+            toggleOrbitBtn.addEventListener('click', () => {
+                autoOrbit = !autoOrbit;
+                velocity = 0;
+                updateOrbitControlsUI();
+            });
+        }
+
+        if (resetAngleBtn) {
+            resetAngleBtn.addEventListener('click', () => {
+                targetRotY = 0;
+                rotY = 0;
+                velocity = 0;
+                autoOrbit = true;
+                updateOrbitControlsUI();
+                showToast("Turntable Recalibrated");
+            });
+        }
+
+        // =========================================================
+        // CLIENT-SIDE MULTI-PAGE SPA ROUTER WITH SHIFT TRANSITIONS
+        // =========================================================
+        function initRouter() {
+            const handleRouting = () => {
+                const hash = window.location.hash.replace('#', '') || 'exhibition';
+                const validPages = ['exhibition', 'chronicles', 'studio'];
+                
+                if (!validPages.includes(hash)) return;
+                activePage = hash;
+
+                // Sync Header Navigation Bar indicators
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    const linkRoute = link.getAttribute('data-route');
+                    const indicator = link.querySelector('.nav-indicator');
+                    
+                    if (linkRoute === hash) {
+                        link.classList.add('text-editorial-accent');
+                        if (indicator) indicator.style.width = '100%';
+                    } else {
+                        link.classList.remove('text-editorial-accent');
+                        if (indicator) indicator.style.width = '0%';
+                    }
+                });
+
+                // Sync mobile navigation states
+                document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    const linkRoute = link.getAttribute('data-route');
+                    if (linkRoute === hash) {
+                        link.classList.add('text-editorial-accent');
+                    } else {
+                        link.classList.remove('text-editorial-accent');
+                    }
+                });
+
+                // Transition viewport content views smoothly
+                validPages.forEach(p => {
+                    const pageEl = document.getElementById(`page-${p}`);
+                    if (!pageEl) return;
+
+                    if (p === hash) {
+                        pageEl.classList.remove('hidden');
+                        setTimeout(() => {
+                            pageEl.classList.remove('opacity-0', 'translate-y-4');
+                            pageEl.classList.add('opacity-100', 'translate-y-0');
+                        }, 50);
+                    } else {
+                        pageEl.classList.add('opacity-0', 'translate-y-4');
+                        pageEl.classList.remove('opacity-100', 'translate-y-0');
+                        setTimeout(() => {
+                            pageEl.classList.add('hidden');
+                        }, 500);
+                    }
+                });
+
+                // Autoclose mobile menus
+                const mobileDrawer = document.getElementById('mobile-drawer');
+                if (mobileDrawer) mobileDrawer.classList.add('-translate-y-full');
+            };
+
+            window.addEventListener('hashchange', handleRouting);
+            handleRouting(); // Initial load routing
+        }
+
+        // Mobile drawer overlay toggles
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const closeMobileDrawer = document.getElementById('close-mobile-drawer');
+
+        if (mobileMenuBtn && mobileDrawer) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileDrawer.classList.remove('-translate-y-full');
+            });
+        }
+        if (closeMobileDrawer && mobileDrawer) {
+            closeMobileDrawer.addEventListener('click', () => {
+                mobileDrawer.classList.add('-translate-y-full');
+            });
+        }
+
+        // =========================================================
+        // EDITORIAL ARCHIVE DISPLAY GRID, FILTER & SEARCH LOGIC
+        // =========================================================
+        const articlesContainer = document.querySelector('#page-chronicles #articles-container');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('archive-search-input');
+        const noResultsView = document.getElementById('no-search-results');
+
+        function renderArticlesGrid() {
+            if (!articlesContainer) return;
+            articlesContainer.innerHTML = '';
+            
+            const activeFilter = document.querySelector('.filter-btn.active')?.getAttribute('data-category') || 'all';
+            const searchQuery = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+            // Filter by BOTH active pill categories and dynamic search keywords
+            const filtered = ARTICLES_DB.filter(article => {
+                const matchesCategory = activeFilter === 'all' || article.category === activeFilter;
+                const matchesSearch = article.title.toLowerCase().includes(searchQuery) || 
+                                      article.summary.toLowerCase().includes(searchQuery) ||
+                                      article.category.toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            // Display "no results" panel if directory is completely empty
+            if (filtered.length === 0) {
+                noResultsView.classList.remove('hidden');
+                articlesContainer.classList.add('hidden');
+                return;
+            } else {
+                noResultsView.classList.add('hidden');
+                articlesContainer.classList.remove('hidden');
+            }
+
+            filtered.forEach(article => {
+                const card = document.createElement('article');
+                card.className = "bg-white dark:bg-zinc-900 border border-editorial-ink/10 dark:border-white/5 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group flex flex-col justify-between";
+                
+                card.innerHTML = `
+                    <div class="relative overflow-hidden aspect-[16/10] cursor-pointer group-images-trigger" onclick="openReadingModal('${article.id}')">
+                        <img src="${article.image}" alt="${article.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.src='https://placehold.co/600x380/121212/ffffff?text=${article.title}'">
+                        <span class="absolute top-4 left-4 bg-editorial-accent text-white text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full">${article.category}</span>
+                    </div>
+                    
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <span class="text-xs text-editorial-muted dark:text-editorial-darkMuted font-bold uppercase tracking-wider">${article.date} &bull; ${article.readTime}</span>
+                            <h4 class="text-xl font-serif text-editorial-ink dark:text-editorial-cream hover:text-editorial-accent transition-colors cursor-pointer" onclick="openReadingModal('${article.id}')">${article.title}</h4>
+                            <p class="text-xs text-editorial-muted dark:text-editorial-darkMuted leading-relaxed font-light">${article.summary}</p>
+                        </div>
+                        
+                        <div class="flex items-center justify-between pt-4 border-t border-editorial-ink/5 dark:border-white/5">
+                            <button onclick="openReadingModal('${article.id}')" class="text-xs font-extrabold uppercase tracking-widest text-editorial-ink dark:text-editorial-cream hover:text-editorial-accent flex items-center gap-1.5 group/btn">
+                                Open Essay 
+                                <i class="fa-solid fa-arrow-right text-[10px] transition-transform group-hover/btn:translate-x-1"></i>
+                            </button>
+                            <button onclick="toggleBookmark('${article.id}')" class="bookmark-trigger-btn p-2 rounded-full hover:bg-editorial-ink/5 dark:hover:bg-white/5 transition-colors" data-id="${article.id}">
+                                <i class="${savedArticles.includes(article.id) ? 'fa-solid' : 'fa-regular'} fa-bookmark text-editorial-accent"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                articlesContainer.appendChild(card);
+            });
+
+            // Re-apply special custom cursor listeners to newly rendered items
+            configureCursorHoverStates();
+
+            // Special article image custom cursor expansion modifier
+            document.querySelectorAll('.group-images-trigger').forEach(elem => {
+                elem.addEventListener('mouseenter', () => {
+                    cursorRing.classList.add('expand-read');
+                    cursorRing.textContent = "read";
+                });
+                elem.addEventListener('mouseleave', () => {
+                    cursorRing.classList.remove('expand-read');
+                    cursorRing.textContent = "";
+                });
+            });
+        }
+
+        // Search inputs dynamic binding
+        if (searchInput) {
+            searchInput.addEventListener('input', renderArticlesGrid);
+        }
+
+        // Active state switching for archive filtering
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-editorial-accent', 'text-white');
+                    b.classList.add('text-editorial-muted', 'dark:text-editorial-darkMuted', 'bg-neutral-200/50', 'dark:bg-zinc-800/50');
+                });
+                
+                btn.classList.add('active', 'bg-editorial-accent', 'text-white');
+                btn.classList.remove('text-editorial-muted', 'dark:text-editorial-darkMuted', 'bg-neutral-200/50', 'dark:bg-zinc-800/50');
+                
+                renderArticlesGrid();
+            });
+        });
+
+        // =========================================================
+        // INTERACTIVE ESSAY POPUP MODAL LOGIC
+        // =========================================================
+        const readModal = document.getElementById('read-modal');
+        const modalScrollBody = document.getElementById('modal-scroll-body');
+        const modalReadProgress = document.getElementById('modal-read-progress');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalBookmarkBtn = document.getElementById('modal-bookmark-btn');
+
+        function openReadingModal(articleId) {
+            const article = ARTICLES_DB.find(a => a.id === articleId);
+            if (!article) return;
+
+            document.getElementById('modal-category').innerText = article.category;
+            document.getElementById('modal-title').innerText = article.title;
+            document.getElementById('modal-date').innerText = article.date;
+            document.getElementById('modal-readtime').innerText = article.readTime;
+            document.getElementById('modal-content').innerHTML = article.fullText;
+            
+            // Sync saved icon status
+            const bookmarkIcon = modalBookmarkBtn.querySelector('i');
+            if (savedArticles.includes(articleId)) {
+                bookmarkIcon.className = "fa-solid fa-bookmark text-editorial-accent";
+            } else {
+                bookmarkIcon.className = "fa-regular fa-bookmark";
+            }
+
+            modalBookmarkBtn.onclick = () => {
+                toggleBookmark(articleId);
+                openReadingModal(articleId); // Refresh modal icon state
+            };
+
+            // Reset scroll parameters
+            modalScrollBody.scrollTop = 0;
+            modalReadProgress.style.width = '0%';
+
+            // Modal entrance physics transitions
+            readModal.classList.remove('opacity-0', 'pointer-events-none');
+            readModal.querySelector('.transform').classList.remove('translate-y-8');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeReadingModal() {
+            readModal.classList.add('opacity-0', 'pointer-events-none');
+            readModal.querySelector('.transform').classList.add('translate-y-8');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        if (closeModalBtn) {
+            closeModalBtn.addEventListener('click', closeReadingModal);
+        }
+        
+        // Reading scroll tracking metrics bar setup
+        if (modalScrollBody) {
+            modalScrollBody.addEventListener('scroll', () => {
+                const totalScrollableHeight = modalScrollBody.scrollHeight - modalScrollBody.clientHeight;
+                if (totalScrollableHeight > 0) {
+                    const scrolledPerc = (modalScrollBody.scrollTop / totalScrollableHeight) * 100;
+                    modalReadProgress.style.width = scrolledPerc + '%';
+                }
+            });
+        }
+
+        // =========================================================
+        // OFFLINE SAVED READING LISTS DRAWER
+        // =========================================================
+        const bookmarksDrawer = document.getElementById('bookmarks-drawer');
+        const bookmarksDrawerBtn = document.getElementById('bookmarks-drawer-btn');
+        const closeDrawerBtn = document.getElementById('close-drawer-btn');
+        const drawerItemsContainer = document.getElementById('drawer-items');
+        const bookmarkBadge = document.getElementById('bookmark-badge');
+        const clearBookmarksBtn = document.getElementById('clear-bookmarks-btn');
+
+        function toggleBookmark(articleId) {
+            const idx = savedArticles.indexOf(articleId);
+            if (idx === -1) {
+                savedArticles.push(articleId);
+                showToast("Added to reading database!");
+            } else {
+                savedArticles.splice(idx, 1);
+                showToast("Removed from reading database.");
+            }
+            localStorage.setItem('parallax_saved_bookmarks', JSON.stringify(savedArticles));
+            updateBookmarkBadge();
+            renderBookmarksDrawerList();
+            renderArticlesGrid(); 
+        }
+
+        function updateBookmarkBadge() {
+            const count = savedArticles.length;
+            if (count > 0) {
+                bookmarkBadge.innerText = count;
+                bookmarkBadge.classList.remove('hidden', 'scale-0');
+                bookmarkBadge.classList.add('scale-100');
+            } else {
+                bookmarkBadge.classList.add('hidden', 'scale-0');
+                bookmarkBadge.classList.remove('scale-100');
+            }
+        }
+
+        function renderBookmarksDrawerList() {
+            if (!drawerItemsContainer) return;
+            drawerItemsContainer.innerHTML = '';
+            
+            if (savedArticles.length === 0) {
+                drawerItemsContainer.innerHTML = `
+                    <div class="h-48 flex flex-col items-center justify-center text-center space-y-2 text-editorial-muted dark:text-editorial-darkMuted">
+                        <i class="fa-regular fa-folder-open text-2xl opacity-40"></i>
+                        <p class="text-xs uppercase font-bold tracking-widest">No Saved Chronicles Yet</p>
+                        <p class="text-[10px] font-light">Bookmark essays below to explore offline.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            savedArticles.forEach(id => {
+                const article = ARTICLES_DB.find(a => a.id === id);
+                if (!article) return;
+
+                const item = document.createElement('div');
+                item.className = "flex items-center gap-4 bg-neutral-50 dark:bg-zinc-800/40 p-3 rounded-xl border border-editorial-ink/5 dark:border-white/5";
+                
+                item.innerHTML = `
+                    <img src="${article.image}" alt="${article.title}" class="w-12 h-12 object-cover rounded-lg pointer-events-none" onerror="this.src='https://placehold.co/120x120/121212/ffffff?text=Image'">
+                    <div class="flex-1 min-w-0">
+                        <h6 class="text-xs font-bold uppercase tracking-wider text-editorial-ink dark:text-editorial-cream truncate hover:text-editorial-accent cursor-pointer" onclick="closeDrawer(); openReadingModal('${article.id}')">${article.title}</h6>
+                        <span class="text-[10px] text-editorial-muted dark:text-editorial-darkMuted">${article.readTime}</span>
+                    </div>
+                    <button onclick="toggleBookmark('${article.id}')" class="p-1.5 hover:text-red-500 transition-colors" title="Delete Bookmark">
+                        <i class="fa-solid fa-trash text-xs"></i>
+                    </button>
+                `;
+                drawerItemsContainer.appendChild(item);
+            });
+        }
+
+        function closeDrawer() {
+            bookmarksDrawer.classList.add('translate-x-full');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Drawer open/close transitions
+        if (bookmarksDrawerBtn) {
+            bookmarksDrawerBtn.addEventListener('click', () => {
+                bookmarksDrawer.classList.remove('translate-x-full');
+                document.body.classList.add('overflow-hidden');
+                renderBookmarksDrawerList();
+            });
+        }
+
+        if (closeDrawerBtn) {
+            closeDrawerBtn.addEventListener('click', closeDrawer);
+        }
+
+        if (clearBookmarksBtn) {
+            clearBookmarksBtn.addEventListener('click', () => {
+                savedArticles = [];
+                localStorage.setItem('parallax_saved_bookmarks', JSON.stringify(savedArticles));
+                updateBookmarkBadge();
+                renderBookmarksDrawerList();
+                renderArticlesGrid();
+                showToast("Saved database cleared.");
+            });
+        }
+
+        // =========================================================
+        // STUDIO VIEWPORT INTERACTIVE CAPABILITIES
+        // =========================================================
+        function toggleFormPill(button) {
+            button.classList.toggle('border-editorial-accent');
+            button.classList.toggle('text-editorial-accent');
+            button.classList.toggle('bg-editorial-accent/5');
+        }
+
+        const briefForm = document.getElementById('contact-brief-form');
+        if (briefForm) {
+            briefForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                showToast("Studio Brief Transmitted!");
+                briefForm.reset();
+                document.querySelectorAll('.form-pill').forEach(pill => {
+                    pill.classList.remove('border-editorial-accent', 'text-editorial-accent', 'bg-editorial-accent/5');
+                });
+            });
+        }
+
+        // =========================================================
+        // TOAST NOTIFICATIONS HELPER
+        // =========================================================
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-message');
+        let toastTimeout;
+
+        function showToast(message) {
+            if (!toast) return;
+            clearTimeout(toastTimeout);
+            toastMsg.innerText = message;
+            toast.classList.remove('opacity-0', 'translate-y-12', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-12', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        // Initialize routines on window load
+        window.onload = function() {
+            initRouter();
+            initialize3DCarousel();
+            animationTick(); // Activate the physics orbit loop
+            renderArticlesGrid();
+            updateBookmarkBadge();
+        };
+
+    </script>
+</body>
+</html>
